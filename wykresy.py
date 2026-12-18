@@ -1,22 +1,22 @@
 from main import df
 import matplotlib.pyplot as plt
-# Liczba nasion poszczególnych odmian
+
 print("\nLiczba nasion w poszczególnych klasach:")
 print(df["class"].value_counts())
 
-# Informacje o typach danych
+
 print("\nInformacje o zbiorze:")
 df.info()
 
-# Podstawowe statystyki
+
 print("\nPodstawowe statystyki:")
 print(df.describe())
 
-# Rozmiar zbioru
+
 print("\nRozmiar zbioru:")
 print(df.shape)
 class_counts = df["class"].value_counts()
-# Utworzenie wykresu
+
 plt.figure(figsize=(8, 5))
 
 plt.bar(
@@ -91,7 +91,7 @@ correlation_matrix = df.drop(columns=["class"]).corr()
 
 print("\nMacierz korelacji:")
 print(correlation_matrix)
-# Wyświetlenie macierzy korelacji jako heatmapy
+
 plt.figure(figsize=(10, 8))
 
 plt.imshow(correlation_matrix, cmap="coolwarm", interpolation="nearest")
@@ -120,7 +120,7 @@ data = [
     for variety in varieties
 ]
 
-# Utworzenie wykresu pudełkowego
+
 plt.figure(figsize=(8, 5))
 
 plt.boxplot(data)
@@ -135,12 +135,31 @@ plt.show()
 
 plt.show()
 
-# Mediana powierzchni dla każdej odmiany
+
 print("\nMediana powierzchni nasion:")
 print(df.groupby("class")["area"].median())
 
-# Rozrzut środkowych 50% danych (IQR)
+
 print("\nRozstęp międzykwartylowy:")
 print(
     df.groupby("class")["area"].quantile(0.75)
     - df.groupby("class")["area"].quantile(0.25))
+
+liczba_klas = df["class"].value_counts().sort_index()
+
+
+nazwy = ["Kama", "Rosa", "Canadian"]
+
+
+plt.figure(figsize=(7, 7))
+plt.pie(
+    liczba_klas,
+    labels=nazwy,
+    autopct="%1.1f%%",
+    startangle=90,
+    explode=(0.05, 0.05, 0.05)
+)
+
+plt.title("Udział poszczególnych odmian nasion")
+plt.axis("equal")
+plt.show()
