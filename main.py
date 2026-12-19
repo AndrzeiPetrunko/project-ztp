@@ -18,6 +18,7 @@ with open ("seeds_dataset.txt", "r") as file:
         data.append([
             float(x) for x in line.strip().split('\t') if x.strip()
         ])
+
 columns = [
     "area",
     "perimeter",
@@ -28,6 +29,7 @@ columns = [
     "kernel_groove_length",
     "class"
 ]
+
 df = pd.DataFrame(data,columns=columns)
 df["class"] = df["class"].map({
     1: "Kama",
@@ -39,9 +41,7 @@ print("Liczba brakujących wartości:")
 print(df.isna().sum())
 
 cechy = df.select_dtypes(include=["int64", "float64"])
-
 indeksy_odstajace = set()
-
 print("Liczba rekordów przed usunięciem:", len(df))
 
 for kolumna in cechy.columns:
@@ -70,7 +70,6 @@ df = df.reset_index(drop=True)
 print("\nLiczba usuniętych rekordów:", len(indeksy_odstajace))
 print("Liczba rekordów po usunięciu:", len(df))
 
-
 print(df.dtypes)
 X = df.drop(columns=["class"])
 y = df["class"]
@@ -80,7 +79,6 @@ print(y.shape)
 print(X.head())
 print(y.head())
 
-
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -89,12 +87,10 @@ X_train, X_test, y_train, y_test = train_test_split(
     stratify=y
 )
 
-
 print(X_train.shape)
 print(X_test.shape)
 
 scaler = StandardScaler()
-
 X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 
@@ -106,20 +102,14 @@ print(X_train_scaled[:, 0].mean())
 
 
 knn = KNeighborsClassifier(n_neighbors=5)
-
 knn.fit(X_train_scaled, y_train)
-
-
 y_pred = knn.predict(X_test_scaled)
-
-
 print(y_pred)
 
 print("\nRzeczywiste klasy:")
 print(y_test.values)
 
 accuracy = accuracy_score(y_test, y_pred)
-
 print("\nDokładność modelu KNN:")
 print(f"{accuracy * 100:.2f}%")
 
@@ -150,25 +140,13 @@ for k in [3, 5, 7]:
 
     print(f"K = {k}, dokładność: {score * 100:.2f}%")
 
-
-
-
 tree = DecisionTreeClassifier(random_state=42)
-
-
 tree.fit(X_train, y_train)
-
-print("Drzewo decyzyjne zostało wytrenowane!")
-
-
-
 y_pred_tree = tree.predict(X_test)
-
 accuracy_tree = accuracy_score(y_test, y_pred_tree)
 
 print("\nDokładność drzewa decyzyjnego:")
 print(f"{accuracy_tree * 100:.2f}%")
-
 
 cm_tree = confusion_matrix(
     y_test,
@@ -185,14 +163,10 @@ display_tree.plot(cmap="Blues")
 plt.title("Macierz pomyłek drzewa decyzyjnego")
 plt.show()
 
-
 print("\nRaport klasyfikacji drzewa decyzyjnego:")
 print(classification_report(y_test, y_pred_tree))
 
-
-
 plt.figure(figsize=(20, 10))
-
 plot_tree(
     tree,
     feature_names=X.columns,
@@ -205,7 +179,6 @@ plot_tree(
 plt.title("Wizualizacja drzewa decyzyjnego")
 plt.show()
 print(tree.feature_importances_)
-
 
 importances = tree.feature_importances_
 features = X.columns
@@ -236,12 +209,9 @@ cv_scores = cross_val_score(
 
 print("Wyniki walidacji krzyżowej KNN:")
 print(cv_scores)
-
 print("Średnia dokładność:", cv_scores.mean() * 100, "%")
 
-
 tree_cv = DecisionTreeClassifier(random_state=42)
-
 tree_cv_scores = cross_val_score(
     tree_cv,
     X,

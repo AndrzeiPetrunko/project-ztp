@@ -4,14 +4,11 @@ import matplotlib.pyplot as plt
 print("\nLiczba nasion w poszczególnych klasach:")
 print(df["class"].value_counts())
 
-
 print("\nInformacje o zbiorze:")
 df.info()
 
-
 print("\nPodstawowe statystyki:")
 print(df.describe())
-
 
 print("\nRozmiar zbioru:")
 print(df.shape)
@@ -120,7 +117,6 @@ data = [
     for variety in varieties
 ]
 
-
 plt.figure(figsize=(8, 5))
 
 plt.boxplot(data)
@@ -132,13 +128,10 @@ plt.xlabel("Odmiana pszenicy")
 plt.ylabel("Powierzchnia nasiona")
 
 plt.show()
-
 plt.show()
-
 
 print("\nMediana powierzchni nasion:")
 print(df.groupby("class")["area"].median())
-
 
 print("\nRozstęp międzykwartylowy:")
 print(
@@ -146,9 +139,7 @@ print(
     - df.groupby("class")["area"].quantile(0.25))
 
 liczba_klas = df["class"].value_counts().sort_index()
-
-
-nazwy = ["Kama", "Rosa", "Canadian"]
+nazwy = liczba_klas.index
 
 
 plt.figure(figsize=(7, 7))
